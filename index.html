@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Template Studio — Custom Template Builder</title>
+<style>
+:root{--ink:#182238;--muted:#69758b;--line:#e4e9f1;--bg:#f5f7fb;--blue:#5b63e8;--blue2:#454dd0;--purple:#8a5cf6;--green:#138a63;--shadow:0 12px 34px rgba(28,42,74,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#5964ee,#a16cf5);display:grid;place-items:center;color:white;font-weight:900}
+.topright{display:flex;gap:10px;align-items:center}.pill{background:#f0efff;color:#5753d9;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#e8ebf8;color:#4d55c7;display:grid;place-items:center;font-weight:800}
+.app{max-width:1450px;margin:auto;padding:27px 28px 45px}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:15px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}.heading h1{font-size:27px;margin:5px 0 4px;letter-spacing:-.7px}.sub{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{padding:10px 15px;border-radius:9px;font-weight:700;background:white;color:#38435b;border:1px solid var(--line)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.primary:hover{background:var(--blue2)}.btn.soft{background:#f0efff;color:#5653d5;border-color:#e3e0ff}.btn.danger{color:#c34c58}
+.layout{display:grid;grid-template-columns:250px minmax(360px,1fr) 350px;gap:17px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:14px;margin:0}.panelbody{padding:17px}.side-title{font-size:11px;color:#8a94a7;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:3px 0 12px}.template-list{display:flex;flex-direction:column;gap:7px}.template-item{border:1px solid transparent;padding:11px;border-radius:10px;display:flex;gap:10px;align-items:center;text-align:left;background:transparent;color:var(--ink);width:100%}.template-item.active{background:#f2f2ff;border-color:#e3e2ff}.fileicon{width:34px;height:37px;border-radius:8px;background:#edf0ff;color:#6266df;display:grid;place-items:center;font-weight:900}.template-item strong{display:block;font-size:12px}.template-item small{color:var(--muted);font-size:11px}.tag{font-size:10px;padding:3px 7px;border-radius:20px;background:#edf8f3;color:#19815d;margin-left:auto}
+.divider{height:1px;background:var(--line);margin:17px 0}.field{margin-bottom:13px}.field label{display:block;font-size:11px;color:#667188;font-weight:750;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe5ef;border-radius:8px;padding:10px 11px;color:var(--ink);background:white;outline:none}.field input:focus,.field textarea:focus{border-color:#8588ed;box-shadow:0 0 0 3px #eeeeff}.field textarea{min-height:78px;resize:vertical}
+.centerpanel{min-height:670px}.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tool{background:#f8f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700;color:#526078}.tool:hover{border-color:#a8a9ef;color:var(--blue)}
+.canvas{padding:22px;background:#f7f8fc;min-height:540px}.paper{background:white;max-width:690px;min-height:480px;margin:auto;padding:38px 42px;box-shadow:0 5px 24px rgba(25,39,70,.08);border:1px solid #edf0f5}.paper h1{font-size:25px;letter-spacing:-.5px;margin:0 0 8px}.paper .lead{color:#69758b;margin:0 0 24px}.block{position:relative;padding:11px 12px;border:1px dashed transparent;border-radius:8px;margin:9px 0;cursor:pointer}.block:hover,.block.selected{border-color:#a5a5f2;background:#fafaff}.block.selected:after{content:"SELECTED";position:absolute;right:7px;top:-8px;background:#6568e8;color:white;font-size:8px;padding:2px 6px;border-radius:5px;letter-spacing:.5px}.block p{margin:0}.placeholder{display:inline-block;background:#efefff;color:#5557cb;border:1px solid #dedfff;padding:3px 7px;border-radius:5px;font:12px ui-monospace,monospace}.sample-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.sample-table th,.sample-table td{border:1px solid #e5e9f1;padding:9px;text-align:left}.sample-table th{background:#f6f7fb}.hint{font-size:11px;color:#8892a4}.previewtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.previewtop strong{font-size:12px}.previewtop span{font-size:10px;color:#15916b;background:#eaf8f2;padding:4px 8px;border-radius:20px}
+.rightpanel .panelbody{padding:16px}.preview{background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:15px;min-height:170px}.preview h3{margin:0 0 8px;font-size:16px}.preview p{color:#657187;font-size:11px}.preview .value{font-weight:700;color:#252f45}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.stat{background:#f7f8fc;border-radius:9px;padding:11px}.stat b{display:block;font-size:18px}.stat small{color:#7d8799;font-size:10px}.toast{position:fixed;bottom:22px;right:24px;background:#182238;color:white;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:none}.empty{padding:22px;text-align:center;color:#8993a5;font-size:12px}
+@media(max-width:1100px){.layout{grid-template-columns:220px 1fr}.rightpanel{grid-column:1/-1}.rightpanel .panelbody{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rightpanel .panelhead{grid-column:1/-1}}
+@media(max-width:760px){.top{padding:0 15px}.app{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.rightpanel{grid-column:auto}.rightpanel .panelbody{display:block}.paper{padding:25px 20px}.canvas{padding:12px}.topright .pill{display:none}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="logo">T</div>Template Studio</div><div class="topright"><span class="pill">WORKSPACE · PERSONAL</span><span style="font-size:12px;color:#69758b">My templates</span><div class="avatar">JD</div></div></header>
+<main class="app">
+<div class="heading"><div><div class="eyebrow">Workspace / Template library</div><h1>Build your own template</h1><div class="sub">Create reusable layouts with dynamic fields — no coding required.</div></div><div class="actions"><button class="btn" id="newBtn">＋ New template</button><button class="btn soft" id="duplicateBtn">Duplicate</button><button class="btn primary" id="saveBtn">Save template</button></div></div>
+<div class="layout">
+<aside class="panel"><div class="panelhead"><h2>My templates</h2><span class="hint" id="count">3 items</span></div><div class="panelbody"><div class="side-title">Your library</div><div class="template-list" id="templateList"></div><div class="divider"></div><div class="side-title">Template settings</div><div class="field"><label for="templateName">TEMPLATE NAME</label><input id="templateName" value="Project proposal"></div><div class="field"><label for="templateCategory">CATEGORY</label><select id="templateCategory"><option>Business</option><option>Marketing</option><option>Education</option><option>Personal</option><option>Other</option></select></div><div class="field"><label for="templateDesc">DESCRIPTION</label><textarea id="templateDesc">A reusable proposal layout for new client projects.</textarea></div><button class="btn danger" id="deleteBtn" style="width:100%">Delete template</button></div></aside>
+<section class="panel centerpanel"><div class="panelhead"><h2>Template editor</h2><div class="toolbar"><button class="tool" data-add="text">＋ Text</button><button class="tool" data-add="heading">＋ Heading</button><button class="tool" data-add="placeholder">＋ Dynamic field</button><button class="tool" data-add="table">＋ Table</button><button class="tool" data-add="image">＋ Image</button></div></div><div class="canvas"><div class="previewtop"><strong>EDITING CANVAS</strong><span>● Autosave draft locally</span></div><div class="paper" id="paper"></div><p class="hint" style="text-align:center;margin:13px 0 0">Select any content block to edit it in the properties panel.</p></div></section>
+<aside class="panel rightpanel"><div class="panelhead"><h2>Properties & preview</h2><span class="hint">LIVE</span></div><div class="panelbody"><div><div class="side-title">Selected block</div><div id="properties"><div class="empty">Select a block on the canvas to edit its content.</div></div><div class="actions" style="margin-top:12px"><button class="btn" id="moveUp">↑ Move up</button><button class="btn" id="moveDown">↓ Move down</button><button class="btn danger" id="removeBlock">Remove</button></div></div><div><div class="side-title">Live sample preview</div><div class="preview" id="livePreview"></div><div class="stats"><div class="stat"><b id="blockCount">5</b><small>CONTENT BLOCKS</small></div><div class="stat"><b id="fieldCount">2</b><small>DYNAMIC FIELDS</small></div></div><div class="divider"></div><div class="actions"><button class="btn" id="exportJson">Export JSON</button><button class="btn" id="exportHtml">Export HTML</button></div><p class="hint">Your templates are saved in this browser. Export a copy to use elsewhere.</p></div></div></aside>
+</div></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const starter = [
+{id:'t1',name:'Project proposal',category:'Business',desc:'A reusable proposal layout for new client projects.',blocks:[
+{id:'b1',type:'heading',content:'Project proposal',level:1},
+{id:'b2',type:'text',content:'Prepared for {{client_name}} · {{current_date}}'},
+{id:'b3',type:'heading',content:'Project overview',level:2},
+{id:'b4',type:'text',content:'We are pleased to present this proposal for {{project_name}}. This document outlines the goals, deliverables and next steps.'},
+{id:'b5',type:'placeholder',content:'client_name',label:'Client name'},
+{id:'b6',type:'table',content:'Deliverable|Description|Timeline\\nDiscovery|Requirements workshop|1 week\\nDelivery|Final handover|3 weeks'}
+]},
+{id:'t2',name:'Social media brief',category:'Marketing',desc:'A simple brief for planning a social campaign.',blocks:[{id:'c1',type:'heading',content:'Social campaign brief',level:1},{id:'c2',type:'text',content:'Campaign: {{campaign_name}}'},{id:'c3',type:'placeholder',content:'target_audience',label:'Target audience'},{id:'c4',type:'text',content:'Key message and creative direction go here.'}]},
+{id:'t3',name:'Meeting notes',category:'Business',desc:'Capture decisions, owners and action items.',blocks:[{id:'d1',type:'heading',content:'Meeting notes',level:1},{id:'d2',type:'text',content:'Date: {{meeting_date}} · Owner: {{meeting_owner}}'},{id:'d3',type:'heading',content:'Discussion',level:2},{id:'d4',type:'text',content:'Add the main discussion points here.'}]}
+];
+let templates; try{templates=JSON.parse(localStorage.getItem('ts_templates')||'null')||starter}catch(e){templates=starter}
+let active=templates[0].id, selected=null;
+const $=id=>document.getElementById(id);
+function current(){return templates.find(t=>t.id===active)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function saveLocal(){try{localStorage.setItem('ts_templates',JSON.stringify(templates))}catch(e){notify('Browser storage unavailable — export a copy to keep your work')}}
+function renderList(){$('templateList').innerHTML=templates.map(t=>`<button class="template-item ${t.id===active?'active':''}" data-id="${t.id}"><span class="fileicon">▤</span><span><strong>${esc(t.name)}</strong><small>${t.blocks.length} blocks · ${esc(t.category)}</small></span>${t.id===active?'<span class="tag">OPEN</span>':''}</button>`).join('');$('count').textContent=templates.length+' items';document.querySelectorAll('.template-item').forEach(b=>b.onclick=()=>{active=b.dataset.id;selected=null;syncSettings();render()})}
+function renderPaper(){let t=current();$('paper').innerHTML=t.blocks.map((b,i)=>`<div class="block ${b.id===selected?'selected':''}" data-index="${i}">${blockHtml(b)}</div>`).join('');document.querySelectorAll('.block').forEach(el=>el.onclick=()=>{selected=current().blocks[+el.dataset.index].id;render()})}
+function blockHtml(b){if(b.type==='heading')return `<h${b.level||2}>${esc(b.content)}</h${b.level||2}>`;if(b.type==='placeholder')return `<span class="placeholder">{{${esc(b.content)}}}</span> <span class="hint">${esc(b.label||'Dynamic field')}</span>`;if(b.type==='table'){let rows=b.content.split('\\n').map(x=>x.split('|'));return `<table class="sample-table">${rows.map((r,i)=>'<tr>'+r.map(c=>i===0?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table>`}if(b.type==='image')return `<div style="height:95px;background:#f0f2f8;border:1px dashed #c9d0df;border-radius:7px;display:grid;place-items:center;color:#8a94a7">▧ &nbsp; ${esc(b.content||'Image placeholder')}</div>`;return `<p>${esc(b.content).replace(/{{(.*?)}}/g,'<span class="placeholder">{{$1}}</span>')}</p>`}
+function sample(b){let s=b.content||'';return esc(s).replace(/{{(.*?)}}/g,(_,k)=>({client_name:'Northstar Studio',current_date:'17 Dec 2026',project_name:'Website redesign',campaign_name:'Winter launch',target_audience:'Young professionals',meeting_date:'17 Dec 2026',meeting_owner:'Jordan Lee'}[k]||'Sample value'))}
+function renderPreview(){let t=current();$('livePreview').innerHTML=`<h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p><div style="border-top:1px solid #e6eaf1;margin:12px 0"></div>${t.blocks.slice(0,4).map(b=>`<div style="margin:7px 0;font-size:11px">${b.type==='placeholder'?`<span class="value">${esc(b.label||b.content)}:</span> ${sample(b)}`:b.type==='heading'?`<b>${sample(b)}</b>`:b.type==='table'?'▦ Table content':sample(b)}</div>`).join('')}`;$('blockCount').textContent=t.blocks.length;$('fieldCount').textContent=t.blocks.filter(b=>b.type==='placeholder'||(b.content||'').includes('{{')).length}
+function renderProps(){let b=current().blocks.find(x=>x.id===selected);if(!b){$('properties').innerHTML='<div class="empty">Select a block on the canvas to edit its content.</div>';return}
+let extra=b.type==='heading'?`<div class="field"><label>HEADING LEVEL</label><select id="propLevel"><option value="1" ${b.level===1?'selected':''}>H1</option><option value="2" ${b.level===2?'selected':''}>H2</option><option value="3" ${b.level===3?'selected':''}>H3</option></select></div>`:b.type==='placeholder'?`<div class="field"><label>DISPLAY LABEL</label><input id="propLabel" value="${esc(b.label||'')}"></div>`:'';
+$('properties').innerHTML=`<div class="field"><label>BLOCK TYPE</label><input value="${esc(b.type.toUpperCase())}" disabled></div><div class="field"><label>CONTENT</label><textarea id="propContent">${esc(b.content)}</textarea></div>${extra}<div class="hint">Use {{field_name}} to insert a dynamic value.</div>`;
+$('propContent').oninput=e=>{b.content=e.target.value;renderPaper();renderPreview()};if($('propLevel'))$('propLevel').onchange=e=>{b.level=+e.target.value;renderPaper()};if($('propLabel'))$('propLabel').oninput=e=>{b.label=e.target.value;renderPaper();renderPreview()}}
+function syncSettings(){let t=current();$('templateName').value=t.name;$('templateCategory').value=t.category;$('templateDesc').value=t.desc}
+function render(){renderList();renderPaper();renderProps();renderPreview()}
+function newTemplate(){let t={id:'t'+Date.now(),name:'Untitled template',category:'Other',desc:'Describe what this template is for.',blocks:[{id:'b'+Date.now(),type:'heading',content:'Untitled template',level:1},{id:'b'+(Date.now()+1),type:'text',content:'Start writing your reusable content here.'}]};templates.push(t);active=t.id;selected=null;syncSettings();render();notify('New template created')}
+$('newBtn').onclick=newTemplate;
+$('saveBtn').onclick=()=>{current().name=$('templateName').value.trim()||'Untitled template';current().category=$('templateCategory').value;current().desc=$('templateDesc').value;saveLocal();render();notify('Template saved in this browser')};
+['templateName','templateCategory','templateDesc'].forEach(id=>$(id).addEventListener('change',()=>{$('saveBtn').click()}));
+$('duplicateBtn').onclick=()=>{let copy=JSON.parse(JSON.stringify(current()));copy.id='t'+Date.now();copy.name+=' (copy)';copy.blocks=copy.blocks.map(b=>({...b,id:'b'+Math.random().toString(36).slice(2)}));templates.push(copy);active=copy.id;selected=null;syncSettings();saveLocal();render();notify('Template duplicated')};
+$('deleteBtn').onclick=()=>{if(templates.length===1){notify('Keep at least one template in your library');return}if(confirm('Delete this template?')){templates=templates.filter(t=>t.id!==active);active=templates[0].id;selected=null;syncSettings();saveLocal();render();notify('Template deleted')}};
+document.querySelectorAll('[data-add]').forEach(btn=>btn.onclick=()=>{let type=btn.dataset.add;let b={id:'b'+Date.now()+Math.random(),type,content:type==='heading'?'New section':type==='placeholder'?'new_field':type==='table'?'Column 1|Column 2\\nValue|Value':type==='image'?'Image placeholder':'Add your text here.',level:2,label:type==='placeholder'?'New field':''};current().blocks.push(b);selected=b.id;render();notify(type[0].toUpperCase()+type.slice(1)+' block added')});
+$('removeBlock').onclick=()=>{if(!selected)return;current().blocks=current().blocks.filter(b=>b.id!==selected);selected=null;render();notify('Block removed')};
+function shift(dir){let a=current().blocks,i=a.findIndex(b=>b.id===selected),j=i+dir;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render()}$('moveUp').onclick=()=>shift(-1);$('moveDown').onclick=()=>shift(1);
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('exportJson').onclick=()=>download((current().name||'template').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json',JSON.stringify(current(),null,2),'application/json');
+$('exportHtml').onclick=()=>{let t=current(),body=t.blocks.map(b=>b.type==='heading'?`<h${b.level||2}>${esc(b.content)}</h${b.level||2}>`:b.type==='placeholder'?`<p><b>${esc(b.label||b.content)}:</b> {{${esc(b.content)}}}</p>`:b.type==='table'?`<pre>${esc(b.content)}</pre>`:b.type==='image'?`<div>[${esc(b.content)}]</div>`:`<p>${esc(b.content)}</p>`).join('\\n');download('template.html',`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t.name)}</title></head><body><h1>${esc(t.name)}</h1>${body}
+<style>
+.submission-report{max-width:1050px;margin:28px auto 60px;padding:0 28px;color:#182238}
+.report-card{background:#fff;border:1px solid #e4e9f1;border-radius:14px;padding:26px;box-shadow:0 12px 34px rgba(28,42,74,.06)}
+.report-card h2{font-size:21px;margin:0 0 8px}.report-card h3{font-size:14px;margin:22px 0 8px}
+.report-card p,.report-card li{font-size:13px;line-height:1.65;color:#526078}
+.report-card ul,.report-card ol{padding-left:20px}.report-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.report-meta span{font-size:11px;padding:6px 10px;background:#f0efff;color:#5553ce;border-radius:30px;font-weight:700}
+.report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+@media print{.top,.app .heading,.app .layout,.report-actions{display:none!important}.submission-report{margin:0;padding:0}.report-card{box-shadow:none;border:0}.submission-report:before{content:"aiTransform.com · Development task submission";display:block;font-size:10px;color:#667;margin-bottom:12px}}
+</style>
+<section class="submission-report" aria-label="Submission report">
+<div class="report-card">
+<div class="eyebrow">Submission documentation</div>
+<h2>Custom Template Creation System for Users</h2>
+<p>Standalone implementation prototype and task report for the aiTransform.com development task.</p>
+<div class="report-meta"><span>Development</span><span>5 points</span><span>Due December 21</span><span>Single-file deliverable</span></div>
+<h3>1. Objective</h3>
+<p>Provide users with a no-code workspace for creating reusable templates from editable content blocks, inserting dynamic fields, previewing sample output, and exporting the finished template.</p>
+<h3>2. Implemented functionality</h3>
+<ul>
+<li>Template library with starter examples and selection between templates.</li>
+<li>Create templates and edit their name, category, and description.</li>
+<li>Add heading, text, dynamic placeholder, table, and image-placeholder blocks.</li>
+<li>Select and edit blocks; change heading level and dynamic-field labels.</li>
+<li>Move blocks up or down and remove selected blocks.</li>
+<li>Duplicate and delete templates.</li>
+<li>Live sample preview with example values for dynamic placeholders.</li>
+<li>Save template data in browser local storage when browser storage is available.</li>
+<li>Export the selected template as JSON or HTML.</li>
+<li>Responsive layout for desktop and smaller screens.</li>
+</ul>
+<h3>3. How to use and test</h3>
+<ol>
+<li>Open this HTML file in a modern browser.</li>
+<li>Choose one of the starter templates from the left-hand library.</li>
+<li>Change its name, category, or description.</li>
+<li>Add content blocks using the toolbar above the editor.</li>
+<li>Select a block on the canvas and edit it in the Properties panel. Use a token such as <code>{{client_name}}</code> for dynamic content.</li>
+<li>Reorder or remove blocks using the controls in the Properties panel.</li>
+<li>Save the template. Refresh the page to check browser-local persistence.</li>
+<li>Use Export JSON or Export HTML to download a portable copy of the selected template.</li>
+</ol>
+<h3>4. Deliverable and technical notes</h3>
+<p>This is a self-contained HTML deliverable: the user interface, styles, JavaScript behavior, and this implementation report are included in this one file. It requires no installation, build process, server, API key, or external library.</p>
+<h3>5. Scope and verification</h3>
+<p>The task card supplied for this work states “Implement custom template creation system for users” but does not provide detailed acceptance criteria or access to the site's private source code. This file is a functional standalone front-end prototype based on that task description; it is not a verified modification or integration of aiTransform.com's production website. Template data is stored in the current browser and is not synchronized across accounts or devices. A production deployment would require integration with the site's authentication, backend API, database, authorization rules, and file storage.</p>
+<h3>6. Suggested submission description</h3>
+<p>Implemented a responsive custom template builder prototype featuring reusable content blocks, dynamic placeholders, live preview, template management, browser-local saving, and JSON/HTML export. The complete working prototype and implementation documentation are included in this single HTML file.</p>
+<div class="report-actions"><button class="btn primary" onclick="window.print()">Print / Save report as PDF</button><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to template builder</button></div>
+</div>
+</section>
+
+</body></html>`,'text/html')};
+syncSettings();render();
+</script>
+<style>
+.submission-report{max-width:1050px;margin:28px auto 60px;padding:0 28px;color:#182238}
+.report-card{background:#fff;border:1px solid #e4e9f1;border-radius:14px;padding:26px;box-shadow:0 12px 34px rgba(28,42,74,.06)}
+.report-card h2{font-size:21px;margin:0 0 8px}.report-card h3{font-size:14px;margin:22px 0 8px}
+.report-card p,.report-card li{font-size:13px;line-height:1.65;color:#526078}
+.report-card ul,.report-card ol{padding-left:20px}.report-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.report-meta span{font-size:11px;padding:6px 10px;background:#f0efff;color:#5553ce;border-radius:30px;font-weight:700}
+.report-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+@media print{.top,.app .heading,.app .layout,.report-actions{display:none!important}.submission-report{margin:0;padding:0}.report-card{box-shadow:none;border:0}.submission-report:before{content:"aiTransform.com · Development task submission";display:block;font-size:10px;color:#667;margin-bottom:12px}}
+</style>
+<section class="submission-report" aria-label="Submission report">
+<div class="report-card">
+<div class="eyebrow">Submission documentation</div>
+<h2>Custom Template Creation System for Users</h2>
+<p>Standalone implementation prototype and task report for the aiTransform.com development task.</p>
+<div class="report-meta"><span>Development</span><span>5 points</span><span>Due December 21</span><span>Single-file deliverable</span></div>
+<h3>1. Objective</h3>
+<p>Provide users with a no-code workspace for creating reusable templates from editable content blocks, inserting dynamic fields, previewing sample output, and exporting the finished template.</p>
+<h3>2. Implemented functionality</h3>
+<ul>
+<li>Template library with starter examples and selection between templates.</li>
+<li>Create templates and edit their name, category, and description.</li>
+<li>Add heading, text, dynamic placeholder, table, and image-placeholder blocks.</li>
+<li>Select and edit blocks; change heading level and dynamic-field labels.</li>
+<li>Move blocks up or down and remove selected blocks.</li>
+<li>Duplicate and delete templates.</li>
+<li>Live sample preview with example values for dynamic placeholders.</li>
+<li>Save template data in browser local storage when browser storage is available.</li>
+<li>Export the selected template as JSON or HTML.</li>
+<li>Responsive layout for desktop and smaller screens.</li>
+</ul>
+<h3>3. How to use and test</h3>
+<ol>
+<li>Open this HTML file in a modern browser.</li>
+<li>Choose one of the starter templates from the left-hand library.</li>
+<li>Change its name, category, or description.</li>
+<li>Add content blocks using the toolbar above the editor.</li>
+<li>Select a block on the canvas and edit it in the Properties panel. Use a token such as <code>{{client_name}}</code> for dynamic content.</li>
+<li>Reorder or remove blocks using the controls in the Properties panel.</li>
+<li>Save the template. Refresh the page to check browser-local persistence.</li>
+<li>Use Export JSON or Export HTML to download a portable copy of the selected template.</li>
+</ol>
+<h3>4. Deliverable and technical notes</h3>
+<p>This is a self-contained HTML deliverable: the user interface, styles, JavaScript behavior, and this implementation report are included in this one file. It requires no installation, build process, server, API key, or external library.</p>
+<h3>5. Scope and verification</h3>
+<p>The task card supplied for this work states “Implement custom template creation system for users” but does not provide detailed acceptance criteria or access to the site's private source code. This file is a functional standalone front-end prototype based on that task description; it is not a verified modification or integration of aiTransform.com's production website. Template data is stored in the current browser and is not synchronized across accounts or devices. A production deployment would require integration with the site's authentication, backend API, database, authorization rules, and file storage.</p>
+<h3>6. Suggested submission description</h3>
+<p>Implemented a responsive custom template builder prototype featuring reusable content blocks, dynamic placeholders, live preview, template management, browser-local saving, and JSON/HTML export. The complete working prototype and implementation documentation are included in this single HTML file.</p>
+<div class="report-actions"><button class="btn primary" onclick="window.print()">Print / Save report as PDF</button><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to template builder</button></div>
+</div>
+</section>
+
+</body></html>
